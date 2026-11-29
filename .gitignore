@@ -80,3 +80,6 @@ public/assets/
 lambda-egyptian-api/.env
 lambda-egyptian-api/.env.local
 lambda-egyptian-api/env.local
+
+# Obsidian app state (vault = repo root)
+.obsidian/
