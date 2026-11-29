@@ -1,6 +1,6 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import {
   AlertCircle,
   CheckCircle,
@@ -151,6 +151,14 @@ export function EgyptianAIAnalyzer({ tier, hint }: EgyptianAIAnalyzerProps) {
   const [progress, setProgress] = useState(0)
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [selectedSample, setSelectedSample] = useState<string | null>(null)
+  const outcomeRef = useRef<HTMLDivElement>(null)
+
+  // The answer renders below the image, often off-screen on phones: bring it into view.
+  useEffect(() => {
+    if (state === "completed" || state === "error") {
+      outcomeRef.current?.scrollIntoView({ behavior: "smooth", block: "start" })
+    }
+  }, [state])
 
   // Downscale in the browser before upload: phone photos are often 5-10 MB, above the
   // serverless request limit, and the model needs no more than ~1500 px anyway.
@@ -463,6 +471,61 @@ export function EgyptianAIAnalyzer({ tier, hint }: EgyptianAIAnalyzerProps) {
         )}
       </Card>
 
+      {/* Progress */}
+      {(state === "uploading" || state === "analyzing") && (
+        <Card className="p-4">
+          <div className="space-y-2">
+            <div className="flex justify-between text-sm">
+              <span>
+                {state === "uploading"
+                  ? "Uploading image..."
+                  : "AI analyzing Egyptian art..."}
+              </span>
+              <span>{progress}%</span>
+            </div>
+            <Progress value={progress} />
+          </div>
+        </Card>
+      )}
+
+      {/* Outcome: results or error, right under the image */}
+      <div ref={outcomeRef} className="scroll-mt-20 space-y-6 empty:hidden">
+        {state === "completed" && result?.data && (
+          <Card className="p-6">
+            <div className="space-y-6">
+              <h3 className="flex items-center gap-2 text-lg font-semibold">
+                <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" />
+                Analysis Results
+              </h3>
+
+              {result.data && <AnalysisView data={result.data} />}
+            </div>
+          </Card>
+        )}
+
+        {/* Error */}
+        {(state === "error" || (result && result.error)) && (
+          <Alert variant="destructive">
+            <div className="flex items-center gap-2">
+              <AlertCircle className="h-4 w-4" />
+              <span className="font-medium">Analysis Failed</span>
+            </div>
+            <div className="mt-3 space-y-2">
+              <p className="text-sm font-medium">Error Details:</p>
+              <div className="rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm">
+                <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs">
+                  {result?.error ||
+                    "Something went wrong during analysis. Please try again."}
+                </pre>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                If this keeps happening, try Flash-Lite or a different photo.
+              </p>
+            </div>
+          </Alert>
+        )}
+      </div>
+
       {/* Sample Gallery */}
       <Card className="p-6">
         <div className="space-y-4">
@@ -572,59 +635,6 @@ export function EgyptianAIAnalyzer({ tier, hint }: EgyptianAIAnalyzerProps) {
           )}
         </div>
       </Card>
-
-      {/* Progress */}
-      {(state === "uploading" || state === "analyzing") && (
-        <Card className="p-4">
-          <div className="space-y-2">
-            <div className="flex justify-between text-sm">
-              <span>
-                {state === "uploading"
-                  ? "Uploading image..."
-                  : "AI analyzing Egyptian art..."}
-              </span>
-              <span>{progress}%</span>
-            </div>
-            <Progress value={progress} />
-          </div>
-        </Card>
-      )}
-
-      {/* Results */}
-      {state === "completed" && result?.data && (
-        <Card className="p-6">
-          <div className="space-y-6">
-            <h3 className="flex items-center gap-2 text-lg font-semibold">
-              <CheckCircle className="h-5 w-5 text-green-600 dark:text-green-400" />
-              Analysis Results
-            </h3>
-
-            {result.data && <AnalysisView data={result.data} />}
-          </div>
-        </Card>
-      )}
-
-      {/* Error */}
-      {(state === "error" || (result && result.error)) && (
-        <Alert variant="destructive">
-          <div className="flex items-center gap-2">
-            <AlertCircle className="h-4 w-4" />
-            <span className="font-medium">Analysis Failed</span>
-          </div>
-          <div className="mt-3 space-y-2">
-            <p className="text-sm font-medium">Error Details:</p>
-            <div className="rounded-lg border border-destructive/20 bg-destructive/10 p-3 text-sm">
-              <pre className="overflow-x-auto whitespace-pre-wrap font-mono text-xs">
-                {result?.error ||
-                  "Something went wrong during analysis. Please try again."}
-              </pre>
-            </div>
-            <p className="text-xs text-muted-foreground">
-              If this keeps happening, try Flash-Lite or a different photo.
-            </p>
-          </div>
-        </Alert>
-      )}
     </div>
   )
 }
