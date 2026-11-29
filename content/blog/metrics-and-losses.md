@@ -198,3 +198,179 @@ E.g:
 
 In this context, cross entropy is **not "error" or "loss"** — it's a statistical property describing **uncertainty/diversity in the data itself**.
 
+# Deep dive into Object Detection metrics
+
+Object detection is one of those areas in machine learning where **the models are conceptually simple**, but **the evaluation is surprisingly intricate**. If you come from classification or even semantic segmentation, detection metrics can feel opaque, overengineered, and frankly a bit hostile.
+
+## Outputs and ground truth
+
+An object detection model typically outputs, **per image**:
+- A set of **bounding boxes**
+- A **class label** for each box
+- A **confidence score** for each box
+
+Formally, each prediction looks like:
+
+```
+(box_coordinates, class_label, confidence_score)
+```
+
+There is **no fixed number of predictions**. One image may produce 3 boxes, another 300.
+
+Ground truth annotations, on the other hand, consist of:
+- Bounding boxes
+- Class labels
+
+The evaluation problem is therefore given a _set_ of predicted objects and a _set_ of real objects, how well did the model do?
+
+This is inherently harder to evaluate than classification:
+- Variable number of objects per image
+- Predictions can **overlap**
+- Multiple predictions may refer to the **same object**
+- Objects can be **missed entirely**
+- There is no clear notion of **true negatives**
+
+As a result, evaluation requires **matching predictions to ground‑truth objects**.
+
+## Intersection over Union (IoU)
+
+
+Intersection over Union (IoU) measures how well two boxes overlap:
+
+```
+IoU = area(intersection) / area(union)
+```
+
+- IoU = 1.0 → perfect overlap
+- IoU = 0.0 → no overlap
+
+However, IoU **does not**:
+
+- Decide which prediction matches which object
+- Penalize duplicate detections
+- Care about object identity
+
+IoU is only a **geometric similarity measure**.
+
+## Matching Procedure
+
+The central rule of detection evaluation is:
+
+> **Each ground‑truth object can be matched to at most one prediction.**
+
+This single constraint is what makes everything work. Evaluation is done **independently for each class**.
+
+For a given class in one image:
+
+1. Collect all predictions of that class
+2. Sort them by **confidence score (descending)**
+3. For each prediction:
+    - Compute IoU with all _unmatched_ GT boxes of the same class
+    - Select the GT box with highest IoU
+4. If:
+    - IoU ≥ threshold (e.g. 0.5) 
+    - and the GT box is still unmatched
+    → **True Positive (TP)**
+5. Otherwise:
+    → **False Positive (FP)**
+
+After all predictions are processed:
+- Any unmatched GT boxes → **False Negatives (FN)**
+
+Example: Non‑Overlapping Boxes Are Not a Problem
+Consider:
+- Two real objects of the same class
+- Two predictions that do not overlap each other
+
+If each prediction overlaps a different GT object with sufficient IoU:
+
+- Both predictions are **TPs**
+- No penalty at all
+
+The matching logic—not IoU alone—handles object identity.
+
+Example: Duplicate Detections
+
+A common failure mode:
+- One real object
+- Multiple predictions overlapping it
+
+Result (after sorting by confidence):
+
+- First prediction → TP
+- Remaining predictions → FP
+
+This is how evaluation penalizes **double counting**.
+
+## Precision and Recall in Object Detection
+After matching:
+
+```
+Precision = TP / (TP + FP)
+Recall    = TP / (TP + FN)
+```
+
+Important differences from classification:
+
+- TP/FP are counted **per prediction**
+- FN are counted **per ground‑truth object**
+- There is **no concept of TN**
+
+Detectors output confidence scores, so there is not one precision/recall pair.
+
+Instead:
+
+1. Sort predictions by confidence
+2. Sweep a confidence threshold from high → low
+3. Compute precision and recall at each point
+
+This produces a **precision–recall (PR) curve**.
+
+Average Precision summarizes the PR curve into a single number:
+
+```
+AP = ∫ Precision(recall) d(recall)
+```
+
+Intuitively:
+- High AP means
+    - most objects are found
+    - with few duplicates
+    - and good localization
+
+Mean Average Precision (mAP) is simply:
+- AP computed **per class**
+- Averaged over all classes
+```
+mAP = mean(AP_class_1, ..., AP_class_K)
+```
+
+## IoU Thresholds: VOC vs COCO
+### Pascal VOC
+- Single IoU threshold: **0.5**
+- Metric: mAP@0.5
+### COCO (modern standard)
+- IoU thresholds: 0.50, 0.55, ..., 0.95
+- Final metric: mean over thresholds
+
+This rewards both:
+- Finding objects
+- Localizing them precisely
+## Standard Libraries 
+
+### pycocotools
+- Reference COCO implementation
+- Gold standard for benchmarking
+### TorchMetrics
+- Pure Python
+- Tensor‑based API
+- Ideal for PyTorch workflows
+### Detectron2 / MMDetection
+- Fully integrated evaluators
+- Production‑grade
+
+##  Final Intuition
+
+> Object detection evaluation is not about measuring overlap.
+> 
+> It is about **counting objects correctly**, **avoiding duplicates**, and **localizing well enough**, all at the same time.

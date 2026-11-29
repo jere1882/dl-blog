@@ -45,7 +45,7 @@ PyTorch is an open-source machine learning framework.
 
 ## torch module
 
-`torch` is the base module of Pytorch, providing the `tensor` class along with mathematical operations
+`torch` is the base module of Pytorch, providing the fundamental building blocks: `tensor` class along with mathematical operations
 
 ```
 import torch
