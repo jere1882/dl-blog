@@ -95,7 +95,14 @@ This great example from ["Understand Transposed Convolutions"](https://towardsda
 
 First, each element in the input layer is multiplied by each value in the kernel (green). Then, the resulting layers (in blue) are added element-wise to produce a 3x3 output. Naturally, the exact same numbers are not restored. The kernel parameters are learned to get better results.
 
+![[Pasted image 20260516191254.png]]
+
 Transposed convolutions are often called deconvolutions, and are implemented in Pytorch as `nn.ConvTranspose2d`
+
+* kernel size: in the example above it was 3x3. when the kernel size gets larger, we "disperse" ever single number from the input layer to a broader area.
+
+> upsampling layers often disturb me a bit, because it feels like they are doing an impossible task. once resolution is lost, how is it possible that these "magnifying" layers restore it? on the other hand, I do feel that convolutions make more sense because they are summarizing information into key descriptors.
+> the key insight is that the upsampling layers are not working alone: often the compressed representation has semantic understanding, which is combined with skip connections to obtain higher dimensional results.
 ## 1x1 convolutions
 
 1x1 convolutions are a specialized form of 2D convolution where the kernel size is 1. They may seem a pointless at first, with such a small receptive field one cannot really learn any spatial patterns from the input. Nevertheless, they do offer several significant advantages:
@@ -212,7 +219,7 @@ Normalization layers are designed to overcome the issue of internal covariate sh
 - **With Normalization**:
     
     - Adjust activations to have a mean of zero and standard deviation of one.
-    - After normalization:
+    - After normalization (and the exact numbers will depend on the normalization technique used):
         - **Training Sample A**: Activations might be transformed to `[0.5, 1, 1.5]`.
         - **Training Sample B**: Activations might be transformed to `[-0.5, 0, 0.5]`.
 
@@ -220,9 +227,21 @@ This normalization ensures that the activations from different training samples 
 
 #### Batch Normalization
 
-During training, we usually take mini batches out of the training dataset, of small size (e.g. 8 or 16), feed them to the network, calculate the loss, calculate the gradient and update the weights.  We perform one weight update for the entire mini batch.
+**Batch Normalization**
 
-Batch normalization is a technique introduced to address the issues caused by internal covariate shift. It normalizes the output of a **previous activation layer** by subtracting the **batch mean** and dividing by the **batch standard deviation**. This normalization is followed by scaling and shifting using learnable parameters. 
+During training, we split the dataset into mini-batches of small size (e.g., 8 or 16), feed each one through the network, compute the loss and its gradient, and perform one weight update per mini-batch.
+
+Batch normalization (BN) normalizes the output of a layer **separately for each channel**. A conv layer produces a tensor of shape (N, C, H, W): N images in the batch, C channels (feature maps), each of size H × W. For each channel c, BN gathers all the values that channel produced across the whole batch and all spatial positions (N × H × W values), and computes a single mean `μ_c` and variance `σ²_c` from them. Every value in that channel is then normalized with that channel's statistics, and rescaled with two learnable parameters, `γ_c` (scale) and `β_c` (shift):
+
+```
+y = γ_c · (x − μ_c) / sqrt(σ²_c + ε) + β_c
+```
+
+So a layer with 50 channels has 50 means, 50 variances, 50 γ's and 50 β's. Only γ and β are learned by gradient descent; they let the network undo or adjust the normalization if that helps. The small constant ε avoids division by zero.
+
+During training, `μ_c` and `σ²_c` come from the current mini-batch, and BN also keeps running averages of them. At inference, when there may be no batch to average over, BN uses those stored running averages instead. This difference between training and inference behavior is a common source of bugs and of gaps between training and validation performance.
+
+BN was originally motivated as a fix for "internal covariate shift" (the changing distribution of each layer's inputs during training), but later work suggests its main benefit is making optimization smoother and more stable, which allows higher learning rates and faster convergence. Because its statistics are computed across the batch, it works poorly with very small batches, where GroupNorm or LayerNorm are common alternatives.
 
 The following snippet is a good summary of this:
 
@@ -255,42 +274,60 @@ Applying batch normalization with minibatches of size 1 would result in no learn
 
 > 💡 **Consideration:** Typically, after training, we use the entire dataset to compute stable estimates of the variable statistics and then fix them at prediction time. Hence, batch normalization behaves differently during training than at test time. Recall that dropout also exhibits this characteristic.
 
+> 💡 BN solved a big practical problem in 2015 and let much deeper networks train reliably. Nearly all of its downsides come from one design choice: **it computes statistics across the batch, so each sample's output depends on the other samples in the batch.** Most of the criticism traces back to that.
+
 #### Layer Normalization
 
-Unlike batch normalization, which normalizes across the batch dimension, layer normalization normalizes across the features for each individual training example. This makes it particularly useful for recurrent neural networks (RNNs) and situations where batch sizes are small or vary.
+Batch normalization computes its statistics across the batch: for each channel, it averages over all images in the mini-batch. Layer normalization (LN) instead computes its statistics **within each individual example**, across that example's features. No information is shared between samples in the batch, which makes LN well suited to recurrent neural networks (RNNs), transformers, and situations where batch sizes are small or vary.
 
-Layer normalization operates by normalizing the summed inputs to the neurons within a given layer. The following snippet can provide a good intuition:
+Consider an input tensor `x` of shape (N, H, W, C): N examples in the batch, each a feature map of size H × W with C channels. For each example n, LN gathers all H × W × C values of that example and computes a single mean `μ_n` and variance `σ²_n` from them. Every value in that example is then normalized with those two numbers, and rescaled with learnable parameters γ (scale) and β (shift):
+
+```
+y = γ · (x − μ_n) / sqrt(σ²_n + ε) + β
+```
+
+The following snippet shows the computation:
+
+python
 
 ```python
 import tensorflow as tf
 
-def LayerNorm(x, gamma, beta, eps):
+def LayerNorm(x, gamma, beta, eps=1e-5):
   """
-  Layer normalization function.
+  Layer normalization over height, width and channels.
 
   Args:
-    x: Input tensor.
-    gamma: Scale factor learnable parameter.
-    beta: Shift learnable parameter.
+    x: Input tensor of shape (N, H, W, C).
+    gamma: Learnable scale, shape (H, W, C).
+    beta: Learnable shift, shape (H, W, C).
     eps: A small constant to prevent division by zero.
 
   Returns:
-    Normalized tensor.
+    Normalized tensor of shape (N, H, W, C).
   """
-  # Calculate mean and variance across channels, height, and width
-  mean = tf.reduce_mean(x, axis=[1, 2, 3], keepdims=True)
-  variance = tf.reduce_mean(tf.square(x - mean), axis=[1, 2, 3], keepdims=True)
+  # One mean and variance per example, over height, width and channels
+  mean = tf.reduce_mean(x, axis=[1, 2, 3], keepdims=True)                      # (N, 1, 1, 1)
+  variance = tf.reduce_mean(tf.square(x - mean), axis=[1, 2, 3], keepdims=True)  # (N, 1, 1, 1)
 
   # Normalize
   norm_x = (x - mean) / tf.sqrt(variance + eps)
 
-  # Scale and shift
+  # Scale and shift (gamma and beta broadcast over the batch dimension)
   return gamma * norm_x + beta
 ```
 
-Given an input tensor `x` with shape `(batch_size, height, width, channels)`, the `mean` and `variance` are reduced across the `height`, `width`, and `channels` dimensions, resulting in the `mean` and `variance` having the shape `(batch_size, 1, 1, 1)`.
+The `mean` and `variance` have shape (N, 1, 1, 1): for every example we get a single scalar mean and variance, with no distinction between channels, and we subtract and divide elementwise. The learnable parameters γ and β then scale and shift the result. Unlike BN, where γ and β have one value per channel, here they have one value per element of the normalized shape (H × W × C), shared across all examples in the batch.
 
-In other words, for every sample, we get a single scalar `mean` and `variance` (no distinction between channels), and we substract and divide elementwise. Then we have two learnable parameters `gamma` and `betta` used to scale and shift, just like for batch normalization.
+Because the statistics come from a single example, LN behaves **identically during training and inference**. There are no running averages to store and no train/eval mode switch, so batch size never enters the computation.
+
+Note that "layer normalization" is applied over different axes in different contexts:
+
+- In **RNNs**, LN is applied at each time step, per example, over the hidden units. Variable sequence lengths are therefore not a problem, unlike with BN.
+- In **transformers**, each token is normalized over its feature dimension only.
+- In **Keras**, `tf.keras.layers.LayerNormalization()` defaults to `axis=-1`, which normalizes over **channels only**, separately at each spatial position, with γ and β of shape (C,). This differs from the snippet above. Modern CNNs such as ConvNeXt use this per-position variant.
+
+In CNNs, normalizing over the whole example (H, W, C) forces all channels to share one mean and variance, which erases useful differences between feature detectors. It tends to underperform BN when batches are large enough. GroupNorm offers a middle ground: it normalizes over groups of channels within each example. With a single group, its statistics are the same as the snippet above.
 
 #### Comparison
 
@@ -311,6 +348,26 @@ I also find the illustration for the post [Build Better Deep Learning Models wit
 
 ![[Pasted image 20240702053934.png]]
 *Layer normalization*
+
+![[Pasted image 20260927153807.png]]
+
+#### When to use which? 
+
+A simple decision flow:
+
+- **Sequences with variable length** (transformers, RNNs, time series) → LayerNorm. Padding tokens would corrupt batch statistics; per-sample stats sidestep that.
+- **Inference at batch size 1** (real-time serving, mobile, edge) → LayerNorm. BN's running stats can drift from the inference distribution; LN doesn't have the problem.
+- **Distributed training across many GPUs** → LayerNorm by default; BN only with SyncBatchNorm and the synchronization tax it brings. Most modern recipes prefer LN to avoid the sync.
+- **Convolutional classifier with reasonable batch size (≥32)** → BatchNorm. The stochastic noise from batch sampling is a useful regularizer; this is why ResNets and most classical CNNs use it.
+- **Style transfer or generative models that need to remove per-image statistics** → InstanceNorm (which is just LN restricted to spatial axes within each channel).
+- **Training with batch size constraint (e.g., big segmentation models that fit only 2–4 samples per GPU)** → GroupNorm. It's the in-between: per-sample like LN, but channel-aware.
+#### Ordering
+
+Why Conv → BN → ReLU is the canonical choice (from the original BatchNorm paper, Ioffe & Szegedy 2015):
+
+1. BN normalizes the pre-activation. The nonlinearity then acts on a distribution that's been forced to roughly zero-mean, unit-variance (before BN's own learnable scale/shift γ, β get applied). For a saturating activation (sigmoid, tanh), that keeps most values in the non-saturating, roughly-linear middle of the curve — avoiding the classic vanishing-gradient problem from activations sitting in the flat tails. That was the paper's original motivating case.
+2. For ReLU specifically, normalizing before it means the distribution feeding ReLU is roughly symmetric around a controllable point (β) — so roughly half the units get zeroed and half pass through, a healthy, non-degenerate split. If BN instead normalizes after ReLU, it's standardizing a distribution that's already been truncated at zero — strictly non-negative, right-skewed, with a spike of exact zeros from every unit ReLU killed. BN still computes valid statistics over that, it's just a distribution shape the technique wasn't designed around.
+3. A practical, non-theoretical bonus: Conv and BN are both linear/affine operations, so if BN immediately follows Conv with nothing in between, they can be algebraically fused into a single equivalent convolution at inference time (a standard deployment optimization). Insert a nonlinearity between them and that fusion is no longer possible.
 
 ## Embedding layers
 
