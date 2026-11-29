@@ -1,11 +1,10 @@
-# Site
+# jeremiasrodriguez.com
 
-An personal site where I share my own ML projects.
+My personal site, where I write about my own ML projects: https://www.jeremiasrodriguez.com
 
-Based on Francisco Moretti's [website](https://www.franciscomoretti.com/)
-
-> **Warning**
-> This app is a work in progress
+Originally built on Francisco Moretti's [website](https://github.com/franciscomoretti/site)
+(itself based on [shadcn/taxonomy](https://github.com/shadcn/taxonomy)), and since extended
+with my own pages, components and content.
 
 ## Demo
 
@@ -33,4 +32,5 @@ pnpm dev
 
 ## License
 
-Licensed under the [MIT license](https://github.com/franciscomoretti/site/blob/main/LICENSE.md).
+Source code: [MIT](LICENSE.md), keeping the original copyright notice.
+Blog posts and images: © Jeremias Rodriguez, all rights reserved.
