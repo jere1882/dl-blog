@@ -22,10 +22,10 @@ export default function CVPage() {
             </a>
             <span>•</span>
             <a
-              href="https://www.jeremias-rodriguez.com/"
+              href="https://www.jeremiasrodriguez.com/"
               className="hover:underline"
             >
-              jeremias-rodriguez.com
+              jeremiasrodriguez.com
             </a>
             <span>•</span>
             <a
@@ -247,7 +247,7 @@ export default function CVPage() {
                   <div className="space-y-1">
                     <p className="text-xs text-blue-600">
                       <a
-                        href="https://www.jeremias-rodriguez.com/blog/semantic-segmentation-of-underwater-scenery"
+                        href="https://www.jeremiasrodriguez.com/blog/semantic-segmentation-of-underwater-scenery"
                         className="hover:underline"
                       >
                         Project: Semantic segmentation of underwater scenes
@@ -255,7 +255,7 @@ export default function CVPage() {
                     </p>
                     <p className="text-xs text-blue-600">
                       <a
-                        href="https://www.jeremias-rodriguez.com/egyptian-ai-lens"
+                        href="https://www.jeremiasrodriguez.com/egyptian-ai-lens"
                         className="hover:underline"
                       >
                         Project: Egyptian AI Lens - LLM Powered ancient art

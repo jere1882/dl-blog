@@ -20,18 +20,18 @@ const SPOTLIGHT_PROJECTS = [
     tags: ["Computer Vision", "PyTorch"],
   },
   {
-    name: "Document Hyper Resolution",
+    name: "Document Image Denoising",
     description:
-      "High-resolution document enhancement using deep learning to improve readability and preserve details.",
-    link: "#", // TBD
-    tags: ["Computer Vision", "PyTorch", "AWS EC2"],
+      "Restoring degraded document scans with UNet-style CNNs: architecture ablations, int8 ONNX quantization and CPU deployment.",
+    link: "/blog/document-image-denoising",
+    tags: ["PyTorch", "ONNX", "Quantization"],
   },
   {
     name: "View Synthesis: Indoor Scene Reconstruction",
     description:
       "Training Neural Radiance Field models on indoor images for realistic 3D scene reconstruction.",
     link: "/blog/indoor-nerf-reconstruction",
-    tags: ["NeRF"],
+    tags: ["NeRF", "Gaussian Splatting", "Nerfstudio"],
   },
   {
     name: "Foundation Models for Astronomy",

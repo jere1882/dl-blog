@@ -1,13 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Machine Learning Engineering
-tags:
-  - LLM
 aliases:
 publish: true
 slug: deploying-your-model-in-aws-lambda
 title: Deploying your ML model in AWS lambda
 description: Step by step guide
+topic: ml-engineering
+subtopics:
+  - AWS
+  - Lambda
+  - deployment
+  - Docker
+type: tutorial
+priority: critical
 date: 2025-09-14
 image: /thumbnails/pick_architecure.jpeg
 ---
@@ -726,7 +732,7 @@ A **CORS request** (Cross-Origin Resource Sharing request) is an HTTP request ma
 
 E.g. `https://mywebsite.com` makes a request to `https://api.othersite.com/data`
 
-In my case, I created my own blogpost (hosted in Vercel, [jeremias-rodriguez.com](https://www.jeremias-rodriguez.com/)), and I would like my web page to make a request to my AWS lambda (on the amazonaws.com domain). This is, therefore, a CORS request.
+In my case, I created my own blogpost (hosted in Vercel, [jeremiasrodriguez.com](https://www.jeremiasrodriguez.com/)), and I would like my web page to make a request to my AWS lambda (on the amazonaws.com domain). This is, therefore, a CORS request.
 
 Therefore, every AWS lambda function needs CORS configured if it's called from a browser. AWS philosophy is "secure by default", so they don't assume we may want to allow cross-origin requests.
 ### Handling CORS
@@ -759,14 +765,14 @@ Once we support OPTIONS method, the browser will do as follows:
 1. Send an OPTIONS request
 		```
 		OPTIONS /myendpoint
-		Origin: https://www.jeremias-rodriguez.com
+		Origin: https://www.jeremiasrodriguez.com
 		Access-Control-Request-Method: POST
 		Access-Control-Request-Headers: Content-Type
 		```
 2. Receive a successful status response (200)
 		```
 		HTTP/1.1 200 OK
-		Access-Control-Allow-Origin: https://www.jeremias-rodriguez.com
+		Access-Control-Allow-Origin: https://www.jeremiasrodriguez.com
 		Access-Control-Allow-Methods: GET, POST, OPTIONS
 		Access-Control-Allow-Headers: Content-Type
 		Content-Length: 0

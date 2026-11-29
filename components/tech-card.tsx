@@ -11,15 +11,14 @@ const THUMBNAILS = {
   "View Synthesis - Neural Raiance Fields": "/thumbnails/NERF.png",
   "Foundation Models": "/thumbnails/astronomy.jpeg",
   "Egyptian AI Lens": "/sample-egyptian-images/VoK.jpg",
-  "Document Hyper Resolution": "/thumbnails/blocks.jpeg",
+  "Document Image Denoising": "/thumbnails/document-denoising-card.png",
   "foundation-models": "/thumbnails/astronomy.jpeg",
   "computer-vision": "/thumbnails/semantic-segmentation.gif",
   "view-synthesis": "/thumbnails/NERF.png",
   "egyptian-ai-lens": "/sample-egyptian-images/VoK.jpg",
-  "document-hyper-resolution": "/thumbnails/blocks.jpeg",
   // Add exact matches for the new card names
   "Semantic Segmentation of Underwater Scenery":
-    "/thumbnails/semantic-segmentation.gif",
+    "/thumbnails/underwater-segmentation-demo.gif",
   "View Synthesis: Indoor Scene Reconstruction": "/thumbnails/NERF.png",
   "Foundation Models for Astronomy": "/thumbnails/astronomy.jpeg",
 }

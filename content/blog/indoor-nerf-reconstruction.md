@@ -1,20 +1,24 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: View Synthesis, Computer Vision
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: true
 slug: indoor-nerf-reconstruction
 title: View Synthesis of Indoor Environments from Low Quality Imagery
 description: Personal project where I train and compare NERF models on indoor images
+topic: other-ml
+subtopics:
+  - NeRF
+  - Colmap
+  - view-synthesis
+type: project
+priority: archive
 date: 2024-09-17
 image: /thumbnails/NERF.png
 ---
 # Introduction
 
-In my [previous post](https://www.jeremias-rodriguez.com/blog/introduction-to-nerfs), I introduced Neural Radiance Fields (NeRFs)—a technique for synthesizing realistic images from novel viewpoints, given a set of training images with camera pose annotations.
+In my [previous post](/blog/introduction-to-nerfs), I introduced Neural Radiance Fields (NeRFs)—a technique for synthesizing realistic images from novel viewpoints, given a set of training images with camera pose annotations.
 
 This time, I’m taking the theory into practice by training several NeRF variants on images of my own **60 m² apartment**. You’ll see detailed reconstructions of rooms and objects, demonstrating the impressive capabilities of these methods.
 
