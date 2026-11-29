@@ -164,7 +164,7 @@ Traditional object detection typically involves predicting bounding boxes in 2D 
 
 ## Practical Example: Checkbox Detection
 
-For a hands-on comparison of traditional computer vision vs. YOLO for a real object detection task, check out my post on [Checkbox Detection: OpenCV vs YOLO](/blog/checkbox-detection-opencv-vs-yolo). It demonstrates how YOLO can be trained with just 5 images to detect and classify checkboxes in scanned documents.
+For a hands-on comparison of traditional computer vision, YOLO, and Gemini for a real object detection task, check out my post on [Checkbox Detection: OpenCV vs YOLO vs Gemini](/blog/checkbox-detection-opencv-yolo-gemini). It demonstrates how YOLO can be trained with just 5 images to detect and classify checkboxes in scanned documents, and compares it with both traditional CV and zero-shot foundation models.
 
 ## References
 
