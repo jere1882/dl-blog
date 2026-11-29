@@ -1,12 +1,17 @@
 ---
-tags:
-  - Computer
-  - Vision
+revised: false
+tag: Python
 aliases: 
 publish: false
 slug: python-package-strucure-notes
 title: python-notes
 description: notes on Python
+topic: python-stack
+subtopics:
+  - packaging
+  - modules
+type: cheatsheet
+priority: nice-to-know
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

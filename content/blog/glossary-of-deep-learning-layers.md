@@ -1,11 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Deep Learning Basics
 aliases: 
 publish: true
 slug: glossary-of-deep-learning-layers
 title: Glossary of layers used in Deep Learning
 description: A summary of the most common layers employed in modern deep learning architectures
+topic: dl-foundations
+subtopics:
+  - layers
+  - reference
+  - CNN
+  - RNN
+type: concept-overview
+priority: core
 date: 2024-06-05
 image: /thumbnails/blocks.jpeg
 ---

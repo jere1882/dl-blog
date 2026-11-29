@@ -1,14 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Computer Vision
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: true
 slug: a-review-of-semantic-segmentation-architectures
 title: A review of Semantic Segmentation architectures
 description: In this post I explore the most popular model architectures used to tackle semantic segmentation
+topic: computer-vision
+subtopics:
+  - segmentation
+  - CNN
+  - ViT
+  - survey
+type: concept-overview
+priority: core
 date: 2024-06-01
 image: /thumbnails/pick_architecure.jpeg
 ---

@@ -1,11 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Large Language Models
 aliases:
 publish: true
 slug: egyptian-ai-lens-architecture
 title: "Egyptian AI Lens: Building and Evaluating an LLM Vision App with Gemini"
 description: "How a frontier API model turns a requirement into a working, measured product in days: structured output, a hand-labelled evaluation set, three Gemini models compared on accuracy, latency, availability and cost, and the engineering that makes LLM calls reliable."
+topic: llms
+subtopics:
+  - Gemini
+  - structured-output
+  - evaluation
+  - LLM-engineering
+type: project
+priority: core
 date: 2026-11-29
 image: /sample-egyptian-images/VoK.jpg
 ---

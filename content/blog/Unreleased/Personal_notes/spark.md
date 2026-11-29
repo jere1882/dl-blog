@@ -1,10 +1,19 @@
 ---
-tags:
+revised: false
+tag: Machine Learning Engineering, Python
 aliases: 
 publish: false
 slug: spark-notes
 title: Notes on Spark
 description: Assorted notes and takeaways from discussions
+topic: ml-engineering
+subtopics:
+  - Spark
+  - distributed
+  - MLib
+  - big-data
+type: concept-overview
+priority: nice-to-know
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

@@ -1,12 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Deep Learning Basics
-tags:
 aliases:
 publish: true
 slug: reinforcement-learning-basics
 title: Reinforcement Learning
 description: Notes on RL basics from the MIT open course
+topic: dl-foundations
+subtopics:
+  - RL
+  - value-learning
+  - policy-learning
+  - actor-critic
+type: course-notes
+priority: nice-to-know
 date: 2024-12-11
 image: /thumbnails/pick_architecure.jpeg
 ---

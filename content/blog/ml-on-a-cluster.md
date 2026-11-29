@@ -1,14 +1,17 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Machine Learning Engineering
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: false
 slug: ml-on-a-cluster
 title: doing ml on a scientific cluster
 description: my own guide to using cba cluster for scientific computing
+topic: ml-engineering
+subtopics:
+  - SLURM
+  - HPC
+type: cheatsheet
+priority: nice-to-know
 date: 2024-07-20
 image: /thumbnails/backbones.png
 ---

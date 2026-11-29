@@ -239,6 +239,10 @@ export default makeSource(async () => {
       ...siteConfig.contentExclude,
     ]),
     onExtraFieldData: "ignore",
+    // Posts use a frontmatter `type:` field (project, tutorial, ...) for their own
+    // taxonomy. Contentlayer reads `type` as the document type by default, which made it
+    // skip those posts; point it at an unused field so types come from filePathPattern.
+    fieldOptions: { typeFieldName: "contentlayerType" },
     documentTypes: [Page, Doc, Post, Author, Tag],
     mdx: {
       cwd: process.cwd(),

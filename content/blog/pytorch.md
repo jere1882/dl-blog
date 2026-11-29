@@ -1,14 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Python, Deep Learning Basics
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: false
 slug: pytorch
 title: python-notes
 description: notes on Python
+topic: python-stack
+subtopics:
+  - PyTorch
+  - Lightning
+  - torch.nn
+  - torch.utils.data
+type: cheatsheet
+priority: core
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

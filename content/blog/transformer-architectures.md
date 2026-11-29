@@ -1,13 +1,20 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Deep Learning Basics, Large Language Models
-tags:
-  - deep-learning-basics
 aliases: 
 publish: true
 slug: transformer-architectures
 title: A comprehensive introduction to transformers
 description: Notes and a comprehensive summary of basic concepts in the field of transformers
+topic: dl-foundations
+subtopics:
+  - transformers
+  - attention
+  - BERT
+  - GPT
+  - encoder-decoder
+type: concept-overview
+priority: critical
 date: 2024-07-07
 image: /thumbnails/pick_architecure.jpeg
 ---

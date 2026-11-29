@@ -1,14 +1,20 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Large Language Models, Machine Learning Engineering
-tags:
-  - Transformers
-  - LLM
 aliases:
 publish: true
 slug: llm-engineering-2025
 title: Working with LLMs in 2025
 description: Notes from my experience working with LLMs
+topic: llms
+subtopics:
+  - Gemini
+  - API
+  - sampling
+  - structured-output
+  - hallucinations
+type: experience-notes
+priority: critical
 date: 2025-12-09
 image: /thumbnails/pick_architecure.jpeg
 ---

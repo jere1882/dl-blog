@@ -1,11 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Computer Vision
 aliases: 
 publish: true
 slug: semantic-segmentation-of-underwater-scenery
 title: Semantic Segmentation of Underwater Scenery
 description: Application of ViT and other architectures to a novel semantic segmentation task.
+topic: computer-vision
+subtopics:
+  - segmentation
+  - ViT
+  - SAM2
+  - W&B
+type: project
+priority: archive
 date: 2024-11-03
 image: /thumbnails/underwater_segmentation.png
 ---

@@ -1,13 +1,18 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Large Language Models, Deep Learning Basics
-tags:
-  - large-language-models
 aliases: 
 publish: true
 slug: llm-architectures
 title: Modern LLM Architectures
 description: A snapshot of LLM architectures in mid 2025
+topic: llms
+subtopics:
+  - GPT
+  - architectures
+  - survey
+type: concept-overview
+priority: core
 date: 2025-06-29
 image: /thumbnails/pick_architecure.jpeg
 ---

@@ -1,11 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Computer Vision
 aliases: 
 publish: true
 slug: annotating-your-own-semantic-segmentation-dataset
 title: Annotating your own Semantic Segmentation dataset
 description: In this blog post, I explore the challenges and tools involved in creating a semantic segmentation dataset for underwater scenery.
+topic: computer-vision
+subtopics:
+  - annotation
+  - CVAT
+  - SAM
+  - data
+type: tutorial
+priority: nice-to-know
 date: 2024-06-18
 image: /thumbnails/annotators.png
 ---

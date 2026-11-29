@@ -1,11 +1,18 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Computer Vision, Object Detection
 aliases: 
 publish: true
 slug: a-review-of-object-detection-architectures
 title: A Review of Object Detection Architectures
 description: In this post I explore the most popular model architectures used to tackle object detection
+topic: computer-vision
+subtopics:
+  - object-detection
+  - YOLO
+  - survey
+type: concept-overview
+priority: core
 date: 2024-08-30
 image: /thumbnails/pick_architecure.jpeg
 ---

@@ -1,12 +1,19 @@
 ---
-tags:
-  - Computer
-  - Vision
+revised: false
+tag: Machine Learning Engineering
 aliases: 
 publish: false
 slug: a-review-of-computer-vision-backbones
 title: A review of backbones used in computer vision
 description: In this article I survey different backbone alternatives used in modern computer vision architectures
+topic: ml-engineering
+subtopics:
+  - system-design
+  - databases
+  - NoSQL
+  - scaling
+type: concept-overview
+priority: nice-to-know
 date: 2024-07-20
 image: /thumbnails/backbones.png
 ---

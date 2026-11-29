@@ -1,14 +1,20 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Machine Learning Engineering
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: false
 slug: ml-system-design-notes
 title: Notes on ML system design
 description: Assorted notes and takeaways from discussions
+topic: ml-engineering
+subtopics:
+  - system-design
+  - ONNX
+  - TorchScript
+  - inference
+  - deployment
+type: concept-overview
+priority: core
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

@@ -1,11 +1,18 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Deep Learning Basics
 aliases: 
 publish: true
 slug: deep-learning-specialization
 title: Review and Summary of Deep Learning Specialization from DeepLearning
 description: Notes, assignments and review of the course
+topic: dl-foundations
+subtopics:
+  - course
+  - Coursera
+  - DLAI
+type: course-notes
+priority: nice-to-know
 date: 2024-07-09
 image: /thumbnails/coursera_dl_specialization.png
 ---

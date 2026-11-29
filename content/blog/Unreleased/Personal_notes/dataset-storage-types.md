@@ -1,12 +1,19 @@
 ---
-tags:
-  - Computer
-  - Vision
+revised: false
+tag: Machine Learning Engineering
 aliases: 
 publish: false
 slug: python-notes
 title: python-notes
 description: notes on Python
+topic: ml-engineering
+subtopics:
+  - data-storage
+  - formats
+  - parquet
+  - HDF5
+type: concept-overview
+priority: nice-to-know
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

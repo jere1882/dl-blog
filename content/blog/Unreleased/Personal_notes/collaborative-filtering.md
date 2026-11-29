@@ -1,12 +1,18 @@
 ---
-tags:
-  - Computer
-  - Vision
+revised: false
+tag: Machine Learning
 aliases: 
 publish: false
 slug: recommender-system
 title: collaborativ filtering
 description: In this article I survey different backbone alternatives used in modern computer vision architectures
+topic: other-ml
+subtopics:
+  - recsys
+  - collaborative-filtering
+  - content-based
+type: concept-overview
+priority: archive
 date: 2024-07-20
 image: /thumbnails/backbones.png
 ---

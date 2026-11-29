@@ -1,14 +1,17 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Python, Computer Vision
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: false
 slug: cv2
 title: cv2
 description: NOtes on cv2
+topic: python-stack
+subtopics:
+  - OpenCV
+  - image-processing
+type: cheatsheet
+priority: nice-to-know
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

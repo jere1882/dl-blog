@@ -1,14 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Foundation Models
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: true
 slug: galaxy-k-correction-estimation-using-astroclip-foundation-model
 title: Galaxy k-correction Estimation using AstroCLIP Foundation Model
 description: Fine tune an astronomical foundation model to tackle a novel task
+topic: other-ml
+subtopics:
+  - foundation-models
+  - AstroCLIP
+  - fine-tuning
+  - astronomy
+type: project
+priority: archive
 date: 2024-11-12
 image: /thumbnails/astronomy.jpeg
 ---

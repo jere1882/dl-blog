@@ -1,12 +1,19 @@
 ---
-tags:
-  - Computer
-  - Vision
+revised: false
+tag: Machine Learning Engineering
 aliases: 
 publish: false
 slug: mlops notes
 title: Notes on MLOps
 description: Assorted notes and takeaways
+topic: ml-engineering
+subtopics:
+  - AWS
+  - SigV4
+  - cloud-architecture
+  - authentication
+type: experience-notes
+priority: nice-to-know
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

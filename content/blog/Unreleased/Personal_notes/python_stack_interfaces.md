@@ -1,10 +1,18 @@
 ---
-tags:
+revised: false
+tag: Python
 aliases: 
 publish: false
 slug: python-stack
 title: Notes on Numpy, Pandas, etc.
 description: Assorted notes and takeaways from discussions
+topic: python-stack
+subtopics:
+  - NumPy
+  - Pandas
+  - cheatsheet
+type: cheatsheet
+priority: nice-to-know
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

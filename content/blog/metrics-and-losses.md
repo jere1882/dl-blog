@@ -1,14 +1,20 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Deep Learning Basics
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: false
 slug: metrics-and-losses
 title: Performance metrics
 description: Assorted notes and takeaways
+topic: dl-foundations
+subtopics:
+  - metrics
+  - losses
+  - cross-entropy
+  - IoU
+  - object-detection
+type: concept-overview
+priority: core
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

@@ -1,14 +1,18 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Large Language Models
-tags:
-  - Transformers
-  - LLM
 aliases: 
 publish: true
 slug: prompt-engineering
 title: Prompt Engineering Notes
 description: Notes from my experience working with LLMs
+topic: llms
+subtopics:
+  - prompting
+  - hallucinations
+  - chain-of-thought
+type: experience-notes
+priority: critical
 date: 2025-06-06
 image: /thumbnails/pick_architecure.jpeg
 ---

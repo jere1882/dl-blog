@@ -1,11 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Deep Learning Basics
 aliases: 
 publish: true
 slug: on-pytorch-cuda-and-compatibility-issues
 title: On Pytorch, CUDA and compatibility mismatches
 description: Notes and handy tips to sort out your environment
+topic: python-stack
+subtopics:
+  - PyTorch
+  - CUDA
+  - GPU
+  - troubleshooting
+type: experience-notes
+priority: nice-to-know
 date: 2024-05-25
 image: /thumbnails/solving_issue.jpg
 ---

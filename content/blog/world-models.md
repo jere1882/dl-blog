@@ -1,12 +1,18 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Deep Learning Basics
-tags:
 aliases:
 publish: true
 slug: world-models
 title: World Models
 description: Notes about the increasingly popular World Model
+topic: dl-foundations
+subtopics:
+  - world-models
+  - RL
+  - concepts
+type: concept-overview
+priority: nice-to-know
 date: 2024-12-11
 image: /thumbnails/pick_architecure.jpeg
 ---

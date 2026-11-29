@@ -1,12 +1,17 @@
 ---
-tags:
-  - Computer
-  - Vision
+revised: false
+tag: Python
 aliases: 
 publish: false
 slug: typing-in-python
 title: typing-in-python
 description: notes on Python
+topic: python-stack
+subtopics:
+  - typing
+  - type-hints
+type: cheatsheet
+priority: nice-to-know
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

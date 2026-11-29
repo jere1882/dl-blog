@@ -1,5 +1,5 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Computer Vision
 alias:
 
@@ -8,6 +8,13 @@ slug: mmsegmentation-tutorial
 
 title: Introduction to Semantic Segmentation using MMSegmentation
 description: This article provides a concise introduction to the task of semantic segmentation and demonstrates how to address it using MMSegmentation, a state-of-the-art toolkit.
+topic: computer-vision
+subtopics:
+  - segmentation
+  - mmseg
+  - Cityscapes
+type: tutorial
+priority: nice-to-know
 date: 2024-05-25
 image: /thumbnails/semantic-segmentation.gif
 ---

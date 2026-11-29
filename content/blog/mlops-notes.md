@@ -1,14 +1,20 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Machine Learning Engineering
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: false
 slug: mlops-notes
 title: Notes on MLOps
 description: Assorted notes and takeaways
+topic: ml-engineering
+subtopics:
+  - REST
+  - Kubernetes
+  - Docker
+  - deployment
+  - Flask
+type: experience-notes
+priority: critical
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

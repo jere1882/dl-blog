@@ -1,13 +1,19 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Computer Vision, Foundation Models
-tags:
-  - Foundational-models
 aliases: 
 publish: true
 slug: dino
 title: DINO - self-distillation with no labels
 description: Let's go over the paper "Emerging Properties in Self-Supervised Vision Transformers"
+topic: computer-vision
+subtopics:
+  - foundation-models
+  - SSL
+  - ViT
+  - knowledge-distillation
+type: paper-review
+priority: archive
 date: 2024-10-27
 image: /thumbnails/DINO.jpeg
 ---

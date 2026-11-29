@@ -1,14 +1,21 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Large Language Models
-tags:
-  - Transformers
-  - LLM
 aliases: 
 publish: false
 slug: llm-map-of-metrics
 title: Metrics used in LLM tasks
 description: A comprehensive summary of metrics used in LLM-Related tasks
+topic: llms
+subtopics:
+  - metrics
+  - RAG
+  - evaluation
+  - BLEU
+  - ROUGE
+  - perplexity
+type: concept-overview
+priority: core
 date: 2025-06-06
 image: /thumbnails/pick_architecure.jpeg
 ---

@@ -1,14 +1,18 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: View Synthesis, Deep Learning Basics
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: true
 slug: introduction-to-nerfs
 title: Introduction to Neural Radiance Fields (NERF)
 description: In this post I go over the original NERF paper as well as a selection of follow up works.
+topic: other-ml
+subtopics:
+  - NeRF
+  - view-synthesis
+  - intro
+type: concept-overview
+priority: nice-to-know
 date: 2024-09-08
 image: /thumbnails/NERF.png
 ---

@@ -1,14 +1,18 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Python
-tags:
-  - Computer
-  - Vision
 aliases: 
 publish: false
 slug: hydra
 title: python-notes
 description: notes on Python
+topic: python-stack
+subtopics:
+  - Hydra
+  - config
+  - OmegaConf
+type: cheatsheet
+priority: nice-to-know
 date: 2024-11-26
 image: /thumbnails/backbones.png
 ---

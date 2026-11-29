@@ -1,12 +1,20 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Deep Learning Basics
-tags: 
 aliases: 
 publish: false
 slug: probability-recap
 title: Recap on Probability for ML engineers
 description: Recap on Probability for ML engineers
+topic: dl-foundations
+subtopics:
+  - probability
+  - statistics
+  - Bayes
+  - MLE
+  - hypothesis-testing
+type: concept-overview
+priority: core
 date: 2024-11-18
 image: /thumbnails/backbones.png
 ---

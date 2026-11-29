@@ -1,15 +1,20 @@
 ---
-has_been_reviewed: false
+revised: false
 tag: Machine Learning Engineering
-tags:
-  - Deep
-  - Learning
-  - Basics
 aliases: 
 publish: true
 slug: intro_to_ml_in_production
 title: Review and Summary of the course "Introduction to Machine Learning in Production"
 description: Notes, assignments and review of the course
+topic: ml-engineering
+subtopics:
+  - course
+  - MLOps
+  - monitoring
+  - deployment
+  - data-centric
+type: course-notes
+priority: critical
 date: 2024-07-09
 image: /thumbnails/coursera_dl_specialization.png
 ---
