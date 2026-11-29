@@ -2,13 +2,46 @@
 
 import { useState } from "react"
 
-import { EgyptianAIAnalyzer } from "./components/egyptian-ai-analyzer"
+import {
+  ArtworkHint,
+  EgyptianAIAnalyzer,
+  ModelTier,
+} from "./components/egyptian-ai-analyzer"
+
+const TIERS: { tier: ModelTier; label: string; note: string }[] = [
+  {
+    tier: "flash-lite",
+    label: "Flash-Lite",
+    note: "Gemini 3.5 Flash-Lite · answers in a few seconds (recommended)",
+  },
+  {
+    tier: "flash-low",
+    label: "Flash · low",
+    note: "Gemini 3.8 Flash, low thinking · larger model, slower",
+  },
+  {
+    tier: "flash-medium",
+    label: "Flash · medium",
+    note: "Gemini 3.8 Flash, medium thinking · most reasoning, slowest",
+  },
+]
+
+const HINTS: { value: ArtworkHint | ""; label: string }[] = [
+  { value: "", label: "Not sure / let the model decide" },
+  { value: "wall_painting", label: "Wall painting" },
+  { value: "relief", label: "Relief (carved, often painted)" },
+  { value: "statue", label: "Statue" },
+  { value: "stela", label: "Stela" },
+  { value: "papyrus", label: "Papyrus" },
+  { value: "coffin_or_sarcophagus", label: "Coffin or sarcophagus" },
+  { value: "jewelry_or_small_object", label: "Jewelry or small object" },
+  { value: "architecture", label: "Architecture" },
+  { value: "other", label: "Other" },
+]
 
 export default function EgyptianAILensPage() {
-  const [speed, setSpeed] = useState<"regular" | "fast" | "super-fast">("fast")
-  const [imageType, setImageType] = useState<
-    "tomb" | "temple" | "other" | "unknown"
-  >("unknown")
+  const [tier, setTier] = useState<ModelTier>("flash-lite")
+  const [hint, setHint] = useState<ArtworkHint | "">("")
 
   return (
     <div className="container mx-auto max-w-4xl px-4 py-8">
@@ -19,9 +52,9 @@ export default function EgyptianAILensPage() {
             🏺 Egyptian AI Lens
           </h1>
           <p className="mx-auto max-w-2xl text-xl text-muted-foreground">
-            Unlock the secrets of ancient Egypt! Upload a clear image of
-            Egyptian wall paintings, carvings, or tomb art, and discover the
-            characters, location, and historical context through AI analysis.
+            Upload a photo of an Egyptian tomb painting, relief, statue or
+            inscription. The model identifies who is depicted, when it was made,
+            where it is, and what the text says, as structured, validated data.
           </p>
         </div>
 
@@ -30,22 +63,26 @@ export default function EgyptianAILensPage() {
           <h2 className="text-lg font-semibold">AI Analysis Includes:</h2>
           <div className="grid gap-4 text-sm md:grid-cols-3">
             <div className="space-y-2">
-              <h3 className="font-medium">Deity Identification</h3>
+              <h3 className="font-medium">Figure Identification</h3>
               <p className="text-muted-foreground">
-                Identifying gods, goddesses, pharaohs, or notable figures
-                depicted
+                Gods, kings, queens and officials, each with the iconographic
+                evidence behind the identification (crowns, animal heads,
+                cartouches).
               </p>
             </div>
             <div className="space-y-2">
-              <h3 className="font-medium">Location Insights</h3>
+              <h3 className="font-medium">Site Identification</h3>
               <p className="text-muted-foreground">
-                Educated guesses about where the photo might have been taken
+                Names the specific monument (e.g. Tomb of Nefertari, QV66) when
+                its decoration is distinctive, and says so when the site cannot
+                be determined.
               </p>
             </div>
             <div className="space-y-2">
-              <h3 className="font-medium">Translation</h3>
+              <h3 className="font-medium">Period &amp; Inscriptions</h3>
               <p className="text-muted-foreground">
-                Attempting to interpret ancient Egyptian text and symbols
+                The historical period and dynasty, whether legible text is
+                present, and the gist of what it says.
               </p>
             </div>
           </div>
@@ -57,78 +94,53 @@ export default function EgyptianAILensPage() {
           <div className="space-y-3 rounded-lg border bg-card p-6">
             <h2 className="text-lg font-semibold">Analysis Settings</h2>
             <div className="space-y-4">
-              {/* Speed Setting */}
+              {/* Model Setting */}
               <div className="space-y-2">
                 <label className="text-sm font-medium text-muted-foreground">
-                  Prediction Speed
+                  Model
                 </label>
                 <div className="flex gap-1">
-                  <button
-                    type="button"
-                    onClick={() => setSpeed("regular")}
-                    className={`flex-1 rounded border px-2 py-1 text-xs transition-colors ${
-                      speed === "regular"
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-input hover:bg-accent"
-                    }`}
-                  >
-                    Regular
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSpeed("fast")}
-                    className={`flex-1 rounded border px-2 py-1 text-xs transition-colors ${
-                      speed === "fast"
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-input hover:bg-accent"
-                    }`}
-                  >
-                    Fast
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSpeed("super-fast")}
-                    className={`flex-1 rounded border px-2 py-1 text-xs transition-colors ${
-                      speed === "super-fast"
-                        ? "border-primary bg-primary text-primary-foreground"
-                        : "border-input hover:bg-accent"
-                    }`}
-                  >
-                    Super Fast
-                  </button>
+                  {TIERS.map((t) => (
+                    <button
+                      key={t.tier}
+                      type="button"
+                      onClick={() => setTier(t.tier)}
+                      className={`flex-1 rounded border px-2 py-1 text-xs transition-colors ${
+                        tier === t.tier
+                          ? "border-primary bg-primary text-primary-foreground"
+                          : "border-input hover:bg-accent"
+                      }`}
+                    >
+                      {t.label}
+                    </button>
+                  ))}
                 </div>
                 <p className="text-xs text-muted-foreground">
-                  {speed === "super-fast" &&
-                    "⚡ Fastest analysis, may affect reliability"}
-                  {speed === "fast" &&
-                    "🚀 Balanced speed and accuracy (recommended)"}
-                  {speed === "regular" &&
-                    "🎯 Most thorough analysis, slower processing"}
+                  {TIERS.find((t) => t.tier === tier)?.note}
                 </p>
+                {tier !== "flash-lite" && (
+                  <p className="text-xs text-muted-foreground">
+                    If Gemini 3.8 Flash is overloaded, the answer comes from
+                    Flash-Lite and the result says so.
+                  </p>
+                )}
               </div>
 
-              {/* Image Type Setting */}
+              {/* Artwork Hint */}
               <div className="space-y-2">
                 <label className="text-sm font-medium text-muted-foreground">
-                  Image Type Hint
+                  What is it? (optional hint)
                 </label>
                 <select
-                  value={imageType}
-                  onChange={(e) =>
-                    setImageType(
-                      e.target.value as "tomb" | "temple" | "other" | "unknown"
-                    )
-                  }
+                  value={hint}
+                  onChange={(e) => setHint(e.target.value as ArtworkHint | "")}
                   className="w-full rounded border border-input bg-background px-2 py-1 text-sm focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
                 >
-                  <option value="unknown">Unknown / Let AI decide</option>
-                  <option value="tomb">
-                    A tomb (Valley of Kings, burial sites)
-                  </option>
-                  <option value="temple">
-                    A temple (Karnak, Luxor, Abu Simbel)
-                  </option>
-                  <option value="other">Other Egyptian art</option>
+                  {HINTS.map((h) => (
+                    <option key={h.value} value={h.value}>
+                      {h.label}
+                    </option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -141,9 +153,9 @@ export default function EgyptianAILensPage() {
             </h2>
             <div className="space-y-3">
               <p className="text-sm text-muted-foreground">
-                Interested in the technical details? Learn about the
-                architecture, Gemini API integration, structured outputs, and
-                deployment strategy.
+                How it works: Gemini with structured output, a Python API on
+                Vercel, a hand-labelled evaluation dataset, and a comparison of
+                three Gemini models on accuracy, latency, availability and cost.
               </p>
               <div className="flex flex-col gap-3">
                 <a
@@ -165,7 +177,7 @@ export default function EgyptianAILensPage() {
           </div>
         </div>
 
-        <EgyptianAIAnalyzer speed={speed} imageType={imageType} />
+        <EgyptianAIAnalyzer tier={tier} hint={hint || null} />
       </div>
     </div>
   )

@@ -67,33 +67,82 @@ const Card = ({ children, className = "" }) => (
   </div>
 )
 
-interface Character {
-  character_name: string
-  reasoning: string
-  description: string
-  location: string
+// Mirrors the API contract of github.com/jere1882/egyptianArtAnalyzer (schemas.py, api.py)
+export type ModelTier = "flash-lite" | "flash-low" | "flash-medium"
+export type ArtworkHint =
+  | "wall_painting"
+  | "relief"
+  | "statue"
+  | "stela"
+  | "papyrus"
+  | "coffin_or_sarcophagus"
+  | "jewelry_or_small_object"
+  | "architecture"
+  | "other"
+
+interface Figure {
+  evidence: string
+  name: string
+  kind: "deity" | "king" | "queen" | "private_person" | "other"
+  position: string
+}
+
+interface ArtAnalysis {
+  artwork_type: string
+  figures: Figure[]
+  period: string
+  dating: string | null
+  site: string | null
+  inscription: { present: boolean; translation: string | null }
+  interesting_detail: string
+}
+
+interface AnalyzeResponse {
+  analysis: ArtAnalysis
+  meta: {
+    requested_tier: ModelTier
+    served_tier: ModelTier
+    model: string
+    thinking_level: string | null
+    fallback: { from_tier: ModelTier; reason: string } | null
+    attempts: number
+    latency_ms: number
+    usage: {
+      prompt_tokens: number
+      output_tokens: number
+      thinking_tokens: number
+    }
+  }
 }
 
 interface AnalysisResult {
-  translation?: string
-  characters?: Character[]
-  location?: string
+  data?: AnalyzeResponse
   error?: string
-  interesting_detail?: string
-  date?: string
-  date_period?: string
-  processing_time?: string
 }
+
+const API_URL =
+  process.env.NEXT_PUBLIC_EGYPTIAN_API_URL || "http://localhost:8000"
+const MAX_SIDE = 1536 // the API re-encodes to this anyway; keeps uploads far below 4.5 MB
+
+const ERROR_MESSAGES: Record<string, string> = {
+  rate_limited:
+    "The model is receiving too many requests right now. Please try again in a minute.",
+  upstream_unavailable:
+    "The model is temporarily unavailable. Please try again shortly, or pick Flash-Lite.",
+  upstream_error: "The model could not analyse this image. Try another photo.",
+  invalid_image: "That file could not be read as an image.",
+  image_too_large: "The image is too large. Try a smaller photo.",
+  not_configured: "The analysis service is not configured yet.",
+}
+
+const nice = (s: string) => s.replaceAll("_", " ")
 
 interface EgyptianAIAnalyzerProps {
-  speed: "regular" | "fast" | "super-fast"
-  imageType: "tomb" | "temple" | "other" | "unknown"
+  tier: ModelTier
+  hint: ArtworkHint | null
 }
 
-export function EgyptianAIAnalyzer({
-  speed,
-  imageType,
-}: EgyptianAIAnalyzerProps) {
+export function EgyptianAIAnalyzer({ tier, hint }: EgyptianAIAnalyzerProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null)
   const [previewUrl, setPreviewUrl] = useState<string | null>(null)
   const [state, setState] = useState<
@@ -103,19 +152,18 @@ export function EgyptianAIAnalyzer({
   const [result, setResult] = useState<AnalysisResult | null>(null)
   const [selectedSample, setSelectedSample] = useState<string | null>(null)
 
-  // Helper function to convert file to base64
-  const fileToBase64 = (file: File): Promise<string> => {
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader()
-      reader.readAsDataURL(file)
-      reader.onload = () => {
-        const result = reader.result as string
-        // Remove the data URL prefix (e.g., "data:image/jpeg;base64,")
-        const base64 = result.split(",")[1]
-        resolve(base64)
-      }
-      reader.onerror = (error) => reject(error)
-    })
+  // Downscale in the browser before upload: phone photos are often 5-10 MB, above the
+  // serverless request limit, and the model needs no more than ~1500 px anyway.
+  const toUploadBase64 = async (file: File): Promise<string> => {
+    const bitmap = await createImageBitmap(file)
+    const scale = Math.min(1, MAX_SIDE / Math.max(bitmap.width, bitmap.height))
+    const canvas = document.createElement("canvas")
+    canvas.width = Math.round(bitmap.width * scale)
+    canvas.height = Math.round(bitmap.height * scale)
+    canvas
+      .getContext("2d")
+      ?.drawImage(bitmap, 0, 0, canvas.width, canvas.height)
+    return canvas.toDataURL("image/jpeg", 0.9).split(",")[1]
   }
 
   // Sample images for demo
@@ -277,42 +325,12 @@ export function EgyptianAIAnalyzer({
         setProgress(currentProgress)
       }, 1000) // Update every 1 second (1% per second)
 
-      // AWS Lambda API expects JSON with base64 image
-      const imageBase64 = await fileToBase64(fileToUpload)
+      const imageBase64 = await toUploadBase64(fileToUpload)
 
-      const lambdaUrl = process.env.NEXT_PUBLIC_LAMBDA_API_URL
-
-      if (!lambdaUrl) {
-        throw new Error(
-          "Lambda API URL not configured. Please contact the administrator."
-        )
-      }
-      const apiKey = process.env.NEXT_PUBLIC_API_KEY
-
-      if (!apiKey) {
-        throw new Error(
-          "API key not configured. Please contact the administrator."
-        )
-      }
-
-      console.log("Environment check:", {
-        lambdaUrl: process.env.NEXT_PUBLIC_LAMBDA_API_URL ? "SET" : "NOT SET",
-        apiKey: process.env.NEXT_PUBLIC_API_KEY ? "SET" : "NOT SET",
-      })
-
-      console.log("Calling AWS Lambda API:", lambdaUrl)
-
-      const response = await fetch(lambdaUrl, {
+      const response = await fetch(`${API_URL}/api/analyze`, {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          "x-api-key": apiKey,
-        },
-        body: JSON.stringify({
-          image: imageBase64,
-          speed: speed,
-          imageType: imageType,
-        }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ image: imageBase64, model: tier, hint }),
       })
 
       // Stop progress simulation and complete
@@ -320,14 +338,19 @@ export function EgyptianAIAnalyzer({
       clearInterval(progressInterval)
 
       if (!response.ok) {
-        throw new Error(`Analysis failed: ${response.statusText}`)
+        const body = await response.json().catch(() => ({}))
+        throw new Error(
+          ERROR_MESSAGES[body.code] ||
+            body.message ||
+            `Analysis failed (HTTP ${response.status})`
+        )
       }
 
-      const analysisResult = await response.json()
+      const analysisResult: AnalyzeResponse = await response.json()
 
       setProgress(100)
       setState("completed")
-      setResult(analysisResult)
+      setResult({ data: analysisResult })
     } catch (error) {
       console.error("Analysis error:", error)
       setState("error")
@@ -568,7 +591,7 @@ export function EgyptianAIAnalyzer({
       )}
 
       {/* Results */}
-      {state === "completed" && result && !result.error && (
+      {state === "completed" && result?.data && (
         <Card className="p-6">
           <div className="space-y-6">
             <h3 className="flex items-center gap-2 text-lg font-semibold">
@@ -576,91 +599,7 @@ export function EgyptianAIAnalyzer({
               Analysis Results
             </h3>
 
-            {result.characters && result.characters.length > 0 && (
-              <div>
-                <h4 className="mb-4 font-semibold">
-                  👑 Characters & Figures Identified
-                </h4>
-                <div className="space-y-4">
-                  {result.characters.map((character, index) => (
-                    <div
-                      key={index}
-                      className="rounded-lg border bg-gradient-to-r from-blue-50 to-purple-50 p-4 dark:from-blue-900/20 dark:to-purple-900/20"
-                    >
-                      <div className="grid gap-3">
-                        <div className="flex items-center justify-between">
-                          <h5 className="text-lg font-semibold text-primary">
-                            {character.character_name}
-                          </h5>
-                          <span className="rounded-full bg-primary/20 px-3 py-1 text-xs font-medium text-primary">
-                            {character.location}
-                          </span>
-                        </div>
-
-                        <div>
-                          <h6 className="mb-1 text-sm font-medium text-muted-foreground">
-                            Description:
-                          </h6>
-                          <p className="text-sm">{character.description}</p>
-                        </div>
-
-                        <div>
-                          <h6 className="mb-1 text-sm font-medium text-muted-foreground">
-                            How was this character identified?
-                          </h6>
-                          <p className="text-sm italic text-muted-foreground">
-                            {character.reasoning}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {result.translation && (
-              <div>
-                <h4 className="mb-2 font-semibold">📜 Translation</h4>
-                <p className="rounded-lg bg-muted p-4 text-sm">
-                  {result.translation}
-                </p>
-              </div>
-            )}
-
-            {result.location && (
-              <div>
-                <h4 className="mb-2 font-semibold">🗺️ Possible Location</h4>
-                <p className="text-sm text-muted-foreground">
-                  {result.location}
-                </p>
-              </div>
-            )}
-
-            {result.interesting_detail && (
-              <div>
-                <h4 className="mb-2 font-semibold">🔍 Interesting Detail</h4>
-                <p className="text-sm text-muted-foreground">
-                  {result.interesting_detail}
-                </p>
-              </div>
-            )}
-
-            {result.date && (
-              <div>
-                <h4 className="mb-2 font-semibold">📅 Historical Period</h4>
-                <p className="text-sm text-muted-foreground">{result.date}</p>
-              </div>
-            )}
-
-            {result.processing_time && (
-              <div>
-                <h4 className="mb-2 font-semibold">⏱️ Processing Time</h4>
-                <p className="text-sm text-muted-foreground">
-                  {result.processing_time}
-                </p>
-              </div>
-            )}
+            {result.data && <AnalysisView data={result.data} />}
           </div>
         </Card>
       )}
@@ -681,12 +620,114 @@ export function EgyptianAIAnalyzer({
               </pre>
             </div>
             <p className="text-xs text-muted-foreground">
-              If this error persists, please check your API configuration or try
-              a different image.
+              If this keeps happening, try Flash-Lite or a different photo.
             </p>
           </div>
         </Alert>
       )}
+    </div>
+  )
+}
+
+const KIND_LABEL: Record<Figure["kind"], string> = {
+  deity: "deity",
+  king: "king",
+  queen: "queen",
+  private_person: "private person",
+  other: "figure",
+}
+
+function AnalysisView({ data }: { data: AnalyzeResponse }) {
+  const { analysis: a, meta: m } = data
+  return (
+    <div className="space-y-6">
+      {m.fallback && (
+        <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 dark:border-amber-700 dark:bg-amber-900/20 dark:text-amber-200">
+          Gemini 3.8 Flash was unavailable ({nice(m.fallback.reason)}), so this
+          answer comes from Flash-Lite.
+        </div>
+      )}
+
+      <div className="grid gap-4 text-sm sm:grid-cols-3">
+        <div className="rounded-lg bg-muted p-3">
+          <div className="text-xs text-muted-foreground">Period</div>
+          <div className="font-medium capitalize">{nice(a.period)}</div>
+          {a.dating && (
+            <div className="text-xs text-muted-foreground">{a.dating}</div>
+          )}
+        </div>
+        <div className="rounded-lg bg-muted p-3">
+          <div className="text-xs text-muted-foreground">Site</div>
+          <div className="font-medium">
+            {a.site || "Not identifiable from this photo"}
+          </div>
+        </div>
+        <div className="rounded-lg bg-muted p-3">
+          <div className="text-xs text-muted-foreground">Artwork</div>
+          <div className="font-medium capitalize">{nice(a.artwork_type)}</div>
+        </div>
+      </div>
+
+      {a.figures.length > 0 && (
+        <div>
+          <h4 className="mb-4 font-semibold">👑 Figures Identified</h4>
+          <div className="space-y-4">
+            {a.figures.map((f, i) => (
+              <div
+                key={i}
+                className="rounded-lg border bg-gradient-to-r from-blue-50 to-purple-50 p-4 dark:from-blue-900/20 dark:to-purple-900/20"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h5 className="text-lg font-semibold">{f.name}</h5>
+                  <div className="flex gap-1">
+                    <span className="rounded-full border px-3 py-1 text-xs font-medium">
+                      {KIND_LABEL[f.kind]}
+                    </span>
+                    <span className="rounded-full border px-3 py-1 text-xs font-medium text-muted-foreground">
+                      {f.position}
+                    </span>
+                  </div>
+                </div>
+                <h6 className="mb-1 mt-2 text-sm font-medium text-muted-foreground">
+                  How it was identified
+                </h6>
+                <p className="text-sm italic text-muted-foreground">
+                  {f.evidence}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <div>
+        <h4 className="mb-2 font-semibold">📜 Inscription</h4>
+        <p className="rounded-lg bg-muted p-4 text-sm">
+          {a.inscription.present
+            ? a.inscription.translation ||
+              "Legible text is present, but no translation was given."
+            : "No legible inscription in this photo."}
+        </p>
+      </div>
+
+      <div>
+        <h4 className="mb-2 font-semibold">🔍 Interesting Detail</h4>
+        <p className="text-sm text-muted-foreground">{a.interesting_detail}</p>
+      </div>
+
+      <p className="border-t pt-3 text-xs text-muted-foreground">
+        {m.model}
+        {m.thinking_level
+          ? ` · ${m.thinking_level.toLowerCase()} thinking`
+          : ""}{" "}
+        · {(m.latency_ms / 1000).toFixed(1)} s · {m.usage.prompt_tokens} in /{" "}
+        {m.usage.output_tokens} out
+        {m.usage.thinking_tokens
+          ? ` / ${m.usage.thinking_tokens} thinking`
+          : ""}{" "}
+        tokens
+        {m.attempts > 1 ? ` · ${m.attempts} attempts` : ""}
+      </p>
     </div>
   )
 }
