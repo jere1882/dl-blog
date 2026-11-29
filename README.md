@@ -9,7 +9,7 @@ Based on Francisco Moretti's [website](https://www.franciscomoretti.com/)
 
 ## Demo
 
-![Site Preview of docs page](/site_preview.png)
+![Home page of jeremiasrodriguez.com](site_preview.png)
 
 ## Running Locally
 
