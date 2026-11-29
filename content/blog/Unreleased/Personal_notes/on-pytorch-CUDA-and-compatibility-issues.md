@@ -2,7 +2,7 @@
 revised: false
 tag: Deep Learning Basics
 aliases: 
-publish: true
+publish: false
 slug: on-pytorch-cuda-and-compatibility-issues
 title: On Pytorch, CUDA and compatibility mismatches
 description: Notes and handy tips to sort out your environment
@@ -36,10 +36,26 @@ You may often encounter that, you messed up your working environment because any
 
 Let's get to know the actors here:
 
-### GPU
+### CPUs and GPUs
 
-A **GPU** is a specialized electronic circuit designed to accelerate the processing of images and videos. It can perform many calculations simultaneously, making it highly efficient for parallel processing tasks. The **GPU driver** is software that allows the operating system and applications to communicate with the GPU hardware.
+A regular laptop/desktop CPU is a general-purpose processor. Neural neetworks, however, do gigantic amounts of parallel linear algebra: matrix multiplications, convolutions, vector operatios.
 
+A **GPU** is a specialized electronic circuit designed to accelerate the processing of images and videos. It can perform many calculations simultaneously, making it highly efficient for parallel processing tasks such as the linear algebra involved in NNs. 
+
+> 💡 **Insight:** Training on a GPU can be 10x, 100x or even 1000x faster than CPU training. Neural network math is extremely paralellizable, e.g. $C_{ij} = \sum_k A_{ik} B_{kj}$. Every output cell can be computed independently, the kind of workload that GPUs love.
+
+Popular accelerator vendors:
+
+| Company | Key Products / Ecosystem   | Why It Matters                                   |
+| ------- | -------------------------- | ------------------------------------------------ |
+| NVIDIA  | CUDA, A100, H100, RTX 4090 | Industry standard for training and inference     |
+| Google  | TPUs                       | Major research and hyperscale training ecosystem |
+| AMD     | MI300X, ROCm               | Main alternative to NVIDIA in datacenter AI      |
+| Apple   | MPS, M-series GPUs         | Important for local development on MacBooks      |
+
+> 💡 **Insight:**  Insight: NVIDIA and AMD mainly provide GPUs for AI workloads. TPUs (from Google) are a different type of AI accelerator specialized for tensor operations, not traditional GPUs. On Apple MacBooks, MPS is not hardware — it is the software backend that lets frameworks like PyTorch use the Apple GPU for acceleration.
+
+The **GPU driver** is software that allows the operating system and applications to communicate with the GPU hardware.
 
 > 💡 **Insight:**  Most GPUs used for high-performance computing and ML are from NVIDIA. You can check the model of your GPUs and the installed driver via the command `nvidia-smi`, which will look something like:
 
