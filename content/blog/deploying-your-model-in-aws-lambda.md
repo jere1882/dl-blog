@@ -15,7 +15,7 @@ subtopics:
 type: tutorial
 priority: critical
 date: 2025-09-14
-image: /thumbnails/pick_architecure.jpeg
+image: /thumbnails/aws-lambda.jpg
 ---
 This guide explains how to deploy your ML model entirely from scratch on an AWS lambda. I will present two examples:
 

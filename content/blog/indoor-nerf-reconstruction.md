@@ -14,7 +14,7 @@ subtopics:
 type: project
 priority: archive
 date: 2024-09-17
-image: /thumbnails/NERF.png
+image: /thumbnails/indoor-nerf.jpg
 ---
 # Introduction
 

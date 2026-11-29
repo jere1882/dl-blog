@@ -16,7 +16,7 @@ subtopics:
 type: experience-notes
 priority: critical
 date: 2025-12-09
-image: /thumbnails/pick_architecure.jpeg
+image: /thumbnails/llm-engineering.jpg
 ---
 # Working with LLMs in 2025
 

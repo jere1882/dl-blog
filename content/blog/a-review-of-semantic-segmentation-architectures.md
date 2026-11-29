@@ -15,7 +15,7 @@ subtopics:
 type: concept-overview
 priority: core
 date: 2024-06-01
-image: /thumbnails/pick_architecure.jpeg
+image: /thumbnails/semantic-segmentation-review.jpg
 ---
 ## Introduction
 

@@ -14,7 +14,7 @@ subtopics:
 type: concept-overview
 priority: nice-to-know
 date: 2024-12-11
-image: /thumbnails/pick_architecure.jpeg
+image: /thumbnails/world-models.jpg
 ---
 # World Models
 

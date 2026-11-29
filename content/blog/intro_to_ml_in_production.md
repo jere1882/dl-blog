@@ -16,7 +16,7 @@ subtopics:
 type: course-notes
 priority: critical
 date: 2024-07-09
-image: /thumbnails/coursera_dl_specialization.png
+image: /thumbnails/ml-in-production.jpg
 ---
 Here I'll post summaries from each section.
 

@@ -14,7 +14,7 @@ subtopics:
 type: experience-notes
 priority: critical
 date: 2025-06-06
-image: /thumbnails/pick_architecure.jpeg
+image: /thumbnails/prompt-engineering.jpg
 ---
 The day-to-day job of many machine learning engineers and data scientists has changed dramatically. Instead of training and deploying costly models in the house, the most straightforward and often the best performing option is to send a request to e.g. Gemini, and have it solve your particular task for you.
 

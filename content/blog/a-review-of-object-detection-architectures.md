@@ -14,7 +14,7 @@ subtopics:
 type: concept-overview
 priority: core
 date: 2024-08-30
-image: /thumbnails/pick_architecure.jpeg
+image: /thumbnails/object-detection-review.jpg
 ---
 ## Introduction
 

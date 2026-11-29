@@ -16,7 +16,7 @@ subtopics:
 type: concept-overview
 priority: critical
 date: 2024-07-07
-image: /thumbnails/pick_architecure.jpeg
+image: /thumbnails/transformers.jpg
 ---
 This post is an organized compendium of personal notes, excerpts from other posts and papers, which I’ve assembled into my own in-depth introductory guide to transformers. My goal is to understand the basic building blocks of these architectures and how they are used in cutting-edge modern systems.
 

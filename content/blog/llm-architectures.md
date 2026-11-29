@@ -14,7 +14,7 @@ subtopics:
 type: concept-overview
 priority: core
 date: 2025-06-29
-image: /thumbnails/pick_architecure.jpeg
+image: /thumbnails/llm-architectures.jpg
 ---
 As of **mid‑2025**, the LLM landscape has **consolidated** around **three dominant model families**, each led by a major player:
 
