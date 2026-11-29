@@ -43,9 +43,9 @@ const SPOTLIGHT_PROJECTS = [
   {
     name: "Egyptian AI Lens",
     description:
-      "AI-powered analysis of ancient Egyptian art using Google's Gemini to identify characters and translate hieroglyphs.",
+      "Identifies the figures, period, site and inscriptions in photos of ancient Egyptian art with Gemini, evaluated on a hand-labelled dataset.",
     link: "/egyptian-ai-lens",
-    tags: ["LLM", "Gemini", "AWS Lambda"],
+    tags: ["LLM", "Gemini", "FastAPI"],
   },
 ]
 
