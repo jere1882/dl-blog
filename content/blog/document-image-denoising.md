@@ -102,9 +102,9 @@ building block: `DoubleConv` = (3×3 conv → BatchNorm → ReLU) × 2.
 | `residual_unet` | `unet` body predicting the *noise*; output = clamp(x − tanh(head(·)), 0, 1) | 7.70M |
 
 Design notes:
-- **Width** is a single parameter, `base_channels` (c), and channels double per level
-  (c → 2c → 4c → 8c). Params scale ≈ c², so the width sweep c ∈ {64, 32, 16, 8} covers
-  7.70M → 0.12M parameters.
+- **Width** (the number of channels, not the spatial size of the feature maps) is a single
+  parameter, `base_channels` (c), and channels double per level (c → 2c → 4c → 8c).
+  Params scale ≈ c², so sweeping c over 64, 32, 16 and 8 covers 7.70M → 0.12M parameters.
 - **Residual head bounded with tanh.** Input and target pixels are both in [0, 1], so
   the true residual lies in [−1, 1], exactly tanh's range. DnCNN uses an unbounded
   residual output. The bound reduces how often x − n̂ falls into the zero-gradient region
