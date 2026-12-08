@@ -136,9 +136,8 @@ nothing else; a caller cannot point the API at an arbitrary (or more expensive) 
 
 ### Keeping the Gemini key secret
 
-The first version of this app shipped its API key to the browser in a `NEXT_PUBLIC_…`
-environment variable, which Next.js inlines into the JavaScript bundle: anyone could read it in
-the page source. Now:
+A key in a `NEXT_PUBLIC_…` environment variable would be inlined by Next.js into the
+JavaScript bundle, where anyone could read it in the page source. Instead:
 
 - The key lives only in the API's **server-side environment variables on Vercel**; it is never
   sent to the browser, never logged, never committed.
@@ -288,11 +287,3 @@ Calling an LLM from production code is a distributed-systems problem as much as 
   every number in this post can be traced back to a raw model response in the repository.
 - **Security.** No key in the browser, CORS restricted to this site, and a free-tier key with
   no billing account behind the public demo.
-
-## What changed from the first version
-
-The first version ran on AWS Lambda from a Docker image. It worked, but idle storage of
-container images kept billing a few dollars a year for an API nobody called, and the API key
-shipped to the browser. The rewrite runs as a small Python function on Vercel's free tier,
-keeps the key server-side, and, more importantly, comes with a dataset and an evaluation, so
-model changes are decisions backed by numbers rather than impressions.
