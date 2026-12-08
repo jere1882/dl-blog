@@ -193,10 +193,87 @@ budget*, which is a fair protocol but not a statement about asymptotic quality.
 
 ### 6.2 Static int8 quantization
 
-Pipeline: Lightning checkpoint → backbone `nn.Module` → ONNX (opset 17, dynamic batch
-and spatial axes; the fp32 export matches PyTorch to a max abs diff of ~7e-7) → ONNX
-Runtime `quantize_static` in QDQ format, with per-channel int8 weights and uint8
-activations. Calibration uses 500 *training* crops, disjoint from the evaluation set.
+**What quantization does.** A trained network stores its weights, and computes its
+activations, as 32-bit floats. Quantization stores them as 8-bit integers instead, using
+a linear map per tensor (or per channel): $q = \mathrm{round}(x / s) + z$, so that
+$x \approx s\,(q - z)$, with a *scale* $s$ and a *zero point* $z$. The model gets about
+4× smaller, and CPUs can run int8 matrix arithmetic faster than fp32. The price is
+rounding error, which is what the table below measures.
+
+*Static* quantization fixes the activation ranges ahead of time, from a calibration set;
+*dynamic* quantization measures them on every input at run time. Static is faster at
+inference, and for convolutional networks it is the usual choice.
+
+Here is how it's done in this project, step by step (`src/denoising/export/`):
+
+**1. Get a plain PyTorch model out of the training checkpoint.** The Lightning checkpoint
+also holds the optimizer state and training logic; inference only needs the backbone,
+in eval mode (BatchNorm uses its stored statistics instead of the batch's):
+
+```python
+lit = DenoisingLitModule.load_from_checkpoint(ckpt, map_location="cpu")
+backbone = lit.model.eval()
+```
+
+**2. Export it to ONNX.** ONNX is a framework-neutral file format for the network graph,
+which ONNX Runtime can execute without PyTorch. Height and width are declared *dynamic*,
+so one file accepts any tile size:
+
+```python
+torch.onnx.export(
+    backbone, torch.randn(1, 3, 512, 512), "model_fp32.onnx",
+    input_names=["noisy"], output_names=["denoised"],
+    dynamic_axes={"noisy": {0: "batch", 2: "height", 3: "width"},
+                  "denoised": {0: "batch", 2: "height", 3: "width"}},
+    opset_version=17,
+)
+```
+
+Then a parity check: run the same input through PyTorch and through ONNX Runtime and
+compare. The largest difference was ~7e-7, i.e. float rounding, so the export is exact.
+
+**3. Prepare calibration data.** To pick each activation's scale and zero point, the
+quantizer runs the fp32 model on representative inputs and records the range of every
+intermediate tensor. Here that is 500 degraded *training* crops (never the evaluation
+crops, which would leak test data into the model), fed through a small reader class:
+
+```python
+class CropReader(CalibrationDataReader):
+    def __init__(self, arrays):
+        self._batches = iter([{"noisy": a} for a in arrays])
+
+    def get_next(self):
+        return next(self._batches, None)   # None = no more calibration data
+```
+
+**4. Quantize.** One call to ONNX Runtime:
+
+```python
+quantize_static(
+    "model_fp32.onnx", "model_int8.onnx", CropReader(calib_arrays),
+    quant_format=QuantFormat.QDQ,         # insert Quantize/DeQuantize pairs around ops
+    per_channel=True,                     # one scale per output channel of each conv
+    weight_type=QuantType.QInt8,          # weights: signed, roughly symmetric around 0
+    activation_type=QuantType.QUInt8,     # activations after ReLU are ≥ 0: unsigned
+)
+```
+
+The choices, in short: *QDQ* (ONNX Runtime's default) keeps the original operators and
+marks where values are quantized and dequantized, and the runtime fuses those into int8
+kernels;
+*per-channel* weight scales matter because different conv filters have very different
+weight ranges, and one shared scale would waste precision on the small ones; *signed
+weights, unsigned activations* matches the data (weights are centred on zero, and
+most activations come out of a ReLU, so they are never negative).
+
+**5. Measure what it cost.** Run fp32 and int8 side by side on the evaluation crops and
+compare PSNR, with a bootstrap confidence interval over images, plus file size and CPU
+latency. The whole pipeline is one command:
+
+```bash
+denoising-export --checkpoint outputs/my_run/checkpoints/last.ckpt \
+    --clean-dir data/crops/clean --out-dir outputs/my_run/export
+```
 
 | Model | Size fp32 → int8 | PSNR fp32 → int8 | Δ int8 (95% CI) | CPU latency fp32 → int8 |
 |---|---|---|---|---|
@@ -238,7 +315,7 @@ and blended back with a 2D Hann window, so tile seams don't show. Two details:
 *Full-resolution region of a real held-out page (a municipal budget document), degraded
 with the synthetic pipeline and restored with tiled inference.*
 
-### 6.4 Serving
+### 6.4 Serving: a 104 MB Docker image without PyTorch
 
 The inference path depends on the model artifact, not on the training framework.
 Tiling is pure numpy, the core package dependencies are numpy, Pillow, ONNX Runtime
@@ -249,6 +326,19 @@ result is a multi-stage Docker image with the int8 model baked in at build time:
 docker build -t docdenoising .              # --build-arg MODEL=unet_bc64 for another variant
 docker run --rm -v "$PWD:/data" docdenoising infer.input=/data/page.png
 ```
+
+How the Dockerfile keeps it small:
+
+- **Multi-stage build.** A first stage builds the project into a Python wheel; the final
+  stage installs only that wheel on `python:3.12-slim`. The wheels are bind-mounted
+  rather than copied, so they never become a layer of the final image.
+- **No PyTorch.** Inference needs numpy, Pillow, ONNX Runtime and Hydra; PyTorch would
+  add about a gigabyte for nothing.
+- **Model baked in.** The int8 ONNX file is downloaded from Hugging Face at build time
+  (`--build-arg MODEL=...` picks the variant, `residual_unet_bc32` by default), so the
+  container runs offline.
+- **Non-root user**, and the entrypoint is the inference CLI, so the container behaves
+  like a command: mount a folder, pass the page.
 
 The image is 104MB compressed, against ~1GB+ for any image that includes PyTorch. An
 1100×1575 page takes ~2 s end to end, including container start-up.
