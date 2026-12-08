@@ -95,6 +95,11 @@ binarizes, while the clean targets are grayscale with anti-aliased text.
 All models are written from scratch in PyTorch, fully convolutional, and share one
 building block: `DoubleConv` = (3×3 conv → BatchNorm → ReLU) × 2.
 
+![[doc-denoising-architectures.png]]
+*The three architectures. Each box is a `DoubleConv` block; box width grows with the
+channel count (c → 8c), box height with spatial resolution, which each 2×2 max-pool halves
+and each 2×2 transposed convolution doubles.*
+
 | Model | Design | Params (c=64) |
 |---|---|---|
 | `unet` | 3-level encoder/decoder with skip connections (concatenation), sigmoid output | 7.70M |
