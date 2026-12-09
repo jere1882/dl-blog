@@ -204,6 +204,13 @@ rounding error, which is what the table below measures.
 *dynamic* quantization measures them on every input at run time. Static is faster at
 inference, and for convolutional networks it is the usual choice.
 
+> 💡 **Training in 16-mixed and quantizing to int8 are two different steps.** Training ran
+> in `16-mixed` (§4): fp16 arithmetic for speed, but the weights themselves are kept in
+> fp32, so the checkpoint is fp32. Quantization happens afterwards, for serving on a
+> **CPU**, where int8 is the better target than fp16: most CPUs have fast int8 instructions
+> but no fast fp16 arithmetic, and int8 is 4× smaller than fp32 instead of 2×. On a GPU,
+> fp16 or bf16 inference would be the natural choice instead.
+
 Here is how it's done in this project, step by step (`src/denoising/export/`):
 
 **1. Get a plain PyTorch model out of the training checkpoint.** The Lightning checkpoint
