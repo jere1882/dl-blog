@@ -12,9 +12,9 @@ subtopics:
 type: concept-overview
 priority: core
 date: 2026-12-28
-image: /thumbnails/fine-tuning.png
+image: /thumbnails/fine-tuning-options.png
 ---
-## Introduction
+   ## Introduction
 
 This post discusses (a) my criteria for deciding whether fine-tuning is a good idea for a specific task and (b) modern fine-tuning strategies.
 
