@@ -139,12 +139,12 @@ If the answer to any of these is unfavorable, the simpler approach may still be 
 
  Tunable models often trail the newest release, and a provider can retire them. If you need long-term control, fine-tune an open-weight model instead. Some clouds offer this as a managed service too.
 
-# Model Landscape (Jan 2027)
+## Model Landscape (Jan 2027)
 
 These lists are likely going to be obsolete in 3 to 6 months, but I should be able to get an updated version in websites like:
 * https://arena.ai/leaderboard ; https://arena.ai/leaderboard/chat/text => closed weights
 * https://mr-september.github.io/artificial-analysis-weights/ => open weights
-## Closed weights models
+### Closed weights models
 
 | Tier            | OpenAI | Anthropic | Google (Gemini 4)      |
 | --------------- | ------ | --------- | ---------------------- |
@@ -155,28 +155,28 @@ These lists are likely going to be obsolete in 3 to 6 months, but I should be ab
 
 ![[Pasted image 20261228093351.png]]
 
-## Open-weight models: LLMs and VLMs (Dec 2026)
+### Open-weight models: LLMs and VLMs (Dec 2026)
 
 The best open-weight models trail the best closed ones by **roughly 3 to 7 months**. Most come from well-funded companies, not volunteers, and new releases arrive about as fast as closed ones.
 
 
 **What can you run on which hardware?** This table is about running models (inference), not training them.
 
-| Family                   | Runs on a laptop GPU (8 GB)       | Runs on one large GPU (24 GB)            | Needs a server or several GPUs                            |
-| ------------------------ | --------------------------------- | ---------------------------------------- | --------------------------------------------------------- |
-| **[Qwen](https://huggingface.co/Qwen)** (Alibaba) | [Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B), [4B](https://huggingface.co/Qwen/Qwen3.5-4B) | [Qwen3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B), [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B), [Qwen3.6 35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B) | [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next), [Qwen3.8 2.4T-A95B](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B) |
-| **[Gemma](https://huggingface.co/google)** (Google) | [Gemma 3 270M](https://huggingface.co/google/gemma-3-270m-it), [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it) | [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it), [26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B-it), [31B](https://huggingface.co/google/gemma-4-31B-it) | - |
-| **[Muse](https://huggingface.co/meta-models)** (Meta) | - | [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B) | [Muse Spark Open 816B-A42B](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B) |
-| **[Mistral](https://huggingface.co/mistralai)** (Mistral AI) | [Ministral 3 3B](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512), [8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512) | [Ministral 3 14B](https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512) | [Mistral Small 4 119B](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603), [Mistral Medium 3.5 128B](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
-| **[DeepSeek](https://huggingface.co/deepseek-ai)** (DeepSeek) | - | - | [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash), [V4 Pro](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro) |
-| **[GLM](https://huggingface.co/zai-org)** (Z.ai) | - | [GLM-4.7-Flash](https://huggingface.co/zai-org/GLM-4.7-Flash) (30B-A3B, older) | [GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash), [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3) |
-| **[Kimi](https://huggingface.co/moonshotai)** (Moonshot AI) | - | - | [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3), [K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro) |
+| Family                                                        | Runs on a laptop GPU (8 GB)                                                                                                                          | Runs on one large GPU (24 GB)                                                                                                                                                 | Needs a server or several GPUs                                                                                                                                          |
+| ------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **[Qwen](https://huggingface.co/Qwen)** (Alibaba)             | [Qwen3.5 0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B), [4B](https://huggingface.co/Qwen/Qwen3.5-4B)                                               | [Qwen3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B), [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B), [Qwen3.6 35B-A3B](https://huggingface.co/Qwen/Qwen3.6-35B-A3B)  | [Qwen3.8-Flash-Next](https://huggingface.co/Qwen/Qwen3.8-Flash-Next), [Qwen3.8 2.4T-A95B](https://huggingface.co/Qwen/Qwen3.8-2.4T-A95B)                                |
+| **[Gemma](https://huggingface.co/google)** (Google)           | [Gemma 3 270M](https://huggingface.co/google/gemma-3-270m-it), [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B-it)                           | [Gemma 4 12B](https://huggingface.co/google/gemma-4-12B-it), [26B-A4B](https://huggingface.co/google/gemma-4-26B-A4B-it), [31B](https://huggingface.co/google/gemma-4-31B-it) | -                                                                                                                                                                       |
+| **[Muse](https://huggingface.co/meta-models)** (Meta)         | -                                                                                                                                                    | [Muse Glimmer 1.5 30B](https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B)                                                                                               | [Muse Spark Open 816B-A42B](https://huggingface.co/meta-models/Muse-Spark-Open-816B-A42B)                                                                               |
+| **[Mistral](https://huggingface.co/mistralai)** (Mistral AI)  | [Ministral 3 3B](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512), [8B](https://huggingface.co/mistralai/Ministral-3-8B-Instruct-2512) | [Ministral 3 14B](https://huggingface.co/mistralai/Ministral-3-14B-Instruct-2512)                                                                                             | [Mistral Small 4 119B](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603), [Mistral Medium 3.5 128B](https://huggingface.co/mistralai/Mistral-Medium-3.5-128B) |
+| **[DeepSeek](https://huggingface.co/deepseek-ai)** (DeepSeek) | -                                                                                                                                                    | -                                                                                                                                                                             | [DeepSeek V4.1 Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash), [V4 Pro](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro)                             |
+| **[GLM](https://huggingface.co/zai-org)** (Z.ai)              | -                                                                                                                                                    | [GLM-4.7-Flash](https://huggingface.co/zai-org/GLM-4.7-Flash) (30B-A3B, older)                                                                                                | [GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash), [GLM-5.3](https://huggingface.co/zai-org/GLM-5.3)                                                        |
+| **[Kimi](https://huggingface.co/moonshotai)** (Moonshot AI)   | -                                                                                                                                                    | -                                                                                                                                                                             | [Kimi K3](https://huggingface.co/moonshotai/Kimi-K3), [K3.1 Pro](https://huggingface.co/moonshotai/Kimi-K3.1-Pro)                                                       |
 
 *Assumes models quantized to 4-bit (compressed to use less memory), which takes roughly 0.6 GB per billion parameters plus some headroom. "35B-A3B" means 35B total parameters, of which 3B are active per token. These are examples, not a full list.*
 
 **Fine-tuning needs more memory.** As a rough guide, QLoRA fits models of about 3-4B on 8 GB and about 14-20B on 24 GB. LoRA on unquantized weights needs more, and full fine-tuning much more.
 
-### Who builds them, and who pays?
+#### Who builds them, and who pays?
 - **Big tech companies:** Alibaba (Qwen), Google (Gemma), Meta (Muse), and Nvidia (Nemotron) pay for them from other businesses. Open models can bring in customers: Alibaba's CEO argues they increase demand for its cloud.
 - **AI startups:** DeepSeek, Moonshot (Kimi), Z.ai (GLM), and Mistral rely on investors plus sales of API access and subscriptions. DeepSeek raised \$7.4 billion in June, and its annualized revenue was about \$1 billion by September.
 - **Governments, in part:** China's national AI fund reportedly helped lead a \$3.5 billion Moonshot round.
@@ -194,7 +194,7 @@ The best open-weight models trail the best closed ones by **roughly 3 to 7 month
 
 Licenses are usually Apache 2.0 or MIT (Use, fine-tune, sell and redistribute as long as you keep the notices -credits-)
 
-## Open-weight models: other tasks
+### Open-weight models: other tasks
 
 Not every problem needs an LLM. If your task is to classify, search, detect, segment, or transcribe, a specialized model is often faster, cheaper, and easier to fine-tune. Most of the ones below run on a single GPU, and the smaller ones run on a CPU.
 
@@ -215,7 +215,7 @@ They also age more slowly than LLMs. Some of the most downloaded models on Huggi
 
 *A shortlist of widely used models as of December 2026, not a ranking.*
 
-### Text: encoders, embeddings, and rerankers
+#### Text: encoders, embeddings, and rerankers
 
 **Encoders** read text and turn it into vectors, but don't write any. You add a small output layer and fine-tune on your labels, which makes them a natural fit for tasks such as routing tickets or finding names in documents. BERT is still the most downloaded, but it only reads 512 tokens at a time. ModernBERT is a newer design that is faster and reads up to 8,192.
 
@@ -223,7 +223,7 @@ They also age more slowly than LLMs. Some of the most downloaded models on Huggi
 
 > Models specific for these tasks are often 10 to 200 times smaller than even the small LLMs, since they don't have to write and hold much world knowledge.
 
-### Vision: backbones, detectors, and segmentation
+#### Vision: backbones, detectors, and segmentation
 
 **Backbones** such as DINOv2 and DINOv3 learned general visual features from huge sets of unlabeled images. You can often freeze them and train only a small head, which works well when you have few labels. For plain image classification, a fine-tuned ResNet or EfficientNet is still a strong and cheap baseline.
 
@@ -244,17 +244,17 @@ They also age more slowly than LLMs. Some of the most downloaded models on Huggi
 
 **Segmentation** marks the exact pixels. SAM 2.1 segments whatever you click on or box. SAM 3 also accepts a short phrase, such as "yellow bus", and finds every match. A popular workflow is to label images with SAM, correct the mistakes, and train a small, fast model on the result.
 
-### Image and text together
+#### Image and text together
 
 CLIP and SigLIP place images and text in the same vector space, so you can search photos with a sentence or classify images using only the class names. SigLIP 2 is the stronger and more multilingual option, while CLIP has the widest support. If you need answers or descriptions rather than a similarity score, use a VLM from the previous section.
 
-### Speech, images, and time series
+#### Speech, images, and time series
 
 - **Speech:** Whisper is the default and covers about 100 languages. Parakeet is very fast, but only covers 25 European languages.
 - **Image generation:** this area moves quickly. LoRA is the standard way to teach these models a style, product, or character, often from a few dozen images.
 - **Time series:** Chronos-2 and TimesFM forecast new series without training. Compare them with a simple baseline first, such as repeating last week's values.
 
-### Check the license
+#### Check the license
 
 Most models in the table are Apache 2.0 or MIT, but there are important exceptions:
 
